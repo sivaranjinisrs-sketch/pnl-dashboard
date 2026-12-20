@@ -5,6 +5,8 @@ import { Pnl } from './services/pnl-api.service';
 import { FormsModule } from '@angular/forms';
 import { PnlSignalRService } from './services/pnl-signalr.service';
 import { inject } from '@angular/core';
+import { ChangeDetectorRef } from '@angular/core';
+
 
 @Component({
   imports: [FormsModule],
@@ -20,7 +22,7 @@ export class App implements OnInit {
   selectedFile: File | null = null;
   uploadMessage = '';
   uploadSuccess = false;
-  selectedReportType = 'Valid';
+  selectedReportType = '';
   private pnlService = inject(Pnl);
   private pnlSignalR = inject(PnlSignalRService);
   pageNumber = 1;
@@ -30,7 +32,9 @@ export class App implements OnInit {
   totalPages_E = 0;
   totalCount = 0;
   totalCount_E=0;
+  activeTab: 'Valid' | 'Excluded' = 'Valid';
 
+  constructor(private cdr: ChangeDetectorRef) {}
   ngOnInit(): void {
     this.refreshDashboard();
     this.pnlSignalR.startConnection(() => {
@@ -98,10 +102,12 @@ uploadCsv(): void {
     next: (response) => {
   this.uploadSuccess = true;
   this.uploadMessage = response.message;
-
   this.selectedFile = null;
-
   this.refreshDashboard();
+   setTimeout(() => {
+    this.uploadMessage = '';this.cdr.detectChanges();}, 3000);
+     setTimeout(() => {
+  (document.getElementById('csvFile') as HTMLInputElement).value = '';},2000);
 },
     error: (error) => {
   this.uploadSuccess = false;
