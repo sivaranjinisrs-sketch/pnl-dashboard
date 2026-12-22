@@ -13,13 +13,13 @@ export class Pnl {
 
   getValidatedRecords(pageNumber:number,pageSize:number ): Observable<any> {
      return this.http.get<any>(
-    `${this.apiUrl}/valid?pageNumber=${pageNumber}&pageSize=${pageSize}`
+    `${this.apiUrl}/valid-records?pageNumber=${pageNumber}&pageSize=${pageSize}`
   );
   }
 
   getExcludedRecords(pageNumber: number, pageSize: number): Observable<any> {
   return this.http.get<any>(
-    `${this.apiUrl}/excluded?pageNumber=${pageNumber}&pageSize=${pageSize}`
+    `${this.apiUrl}/excluded-records?pageNumber=${pageNumber}&pageSize=${pageSize}`
   );
 }
 
@@ -31,12 +31,12 @@ export class Pnl {
   const formData = new FormData();
   formData.append('file', file);
 
-  return this.http.post(`${this.apiUrl}/upload`, formData);
+  return this.http.post(`${this.apiUrl}/start-of-day-feed`, formData);
 }
 
 downloadPnLReport(reportType: string): Observable<Blob> {
   return this.http.get(
-    `${this.apiUrl}/download?reportType=${reportType}`,
+    `${this.apiUrl}/download-report?reportType=${reportType}`,
     { responseType: 'blob' }
   );
 }
