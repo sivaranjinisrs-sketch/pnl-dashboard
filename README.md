@@ -1,59 +1,53 @@
-# PnlDashboard
+# PnL Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+This is an Angular application for a real-time Profit and Loss (PnL) Processing and Reporting Application built using Angular 22, ASP.NET Core Web API, SQL Server, RabbitMQ and SignalR.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Upload CSV files for start-of-day PnL data.
+- Receive real-time PnL messages through RabbitMQ.
+- Validate PnL records.
+- Exclude records where PnL amount is zero.
+- View Valid and Excluded PnL records separately.
+- View dashboard summary.
+- Get real-time dashboard updates using SignalR.
+- Download reports as CSV files.
 
-```bash
-ng serve
-```
+## Technologies Used
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 22
+- TypeScript
+- Bootstrap
+- ASP.NET Core Web API
+- SQL Server
+- RabbitMQ
+- SignalR
+- Entity Framework Core
 
-## Code scaffolding
+## How to Run
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Install the dependencies:
 
 ```bash
-ng build
+npm.cmd install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Start the application:
 
 ```bash
-ng test
+npm.cmd start
 ```
 
-## Running end-to-end tests
+Open the browser:
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```text
+http://localhost:4200/
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Dashboard Screenshot
 
-## Additional Resources
+![PnL Dashboard](screenshots/pnl-dashboard.png)
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Backend Repository
+
+[View .NET Backend on GitHub](https://github.com/sivaranjinisrs-sketch/PnL-Processing-Application)
