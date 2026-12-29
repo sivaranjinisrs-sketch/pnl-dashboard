@@ -1,0 +1,38 @@
+Folder PATH listing for volume Windows
+Volume serial number is 8E63-FBC1
+C:\USERS\HITHE\DOCUMENTS\PNL-DASHBOARD\SRC
+|   index.html
+|   main.ts
+|   styles.css
+|   
+\---app
+    |   app.config.ts
+    |   app.css
+    |   app.html
+    |   app.routes.ts
+    |   app.spec.ts
+    |   app.ts
+    |   
+    +---dashboard
+    |       dashboard.css
+    |       dashboard.html
+    |       dashboard.spec.ts
+    |       dashboard.ts
+    |       
+    +---interceptors
+    |       auth.interceptor.ts
+    |       
+    +---login
+    |       login.css
+    |       login.html
+    |       login.spec.ts
+    |       login.ts
+    |       
+    \---services
+        |   pnl-api.service.spec.ts
+        |   pnl-api.service.ts
+        |   pnl-signalr.service.ts
+        |   
+        \---login
+                login.service.ts
+                

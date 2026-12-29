@@ -1,0 +1,84 @@
+<div class="login-container">
+  <div class="login-card">
+
+    <div class="login-header">
+      <div class="logo">PnL</div>
+      <h2>Welcome Back</h2>
+      <p>Sign in to P&amp;L Processing &amp; Reporting</p>
+    </div>
+
+    <form (ngSubmit)="onLogin()" novalidate>
+
+      <!-- Email Address -->
+      <div class="form-group">
+        <label for="username">Email Address</label>
+
+        <input
+          id="username"
+          type="email"
+          name="username"
+          [(ngModel)]="username"
+          placeholder="Enter your email address"
+          autocomplete="username" minlength="20" maxlength="50"
+          [class.input-error]="submitted && !username.trim()"
+        />
+
+        @if (submitted && !username.trim()) {
+          <small class="error-message">
+            Email address is required
+          </small>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <input
+          id="password"
+          [type]="showPassword ? 'text' : 'password'"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          autocomplete="current-password" minlength="8" maxlength="15"
+          [class.input-error]="submitted && !password.trim()"
+        />
+
+        @if (submitted && !password.trim()) {
+          <small class="error-message">
+            Password is required
+          </small>
+        }
+      </div>
+
+      <!-- Show Password -->
+      <div class="show-password">
+        <input
+          type="checkbox"
+          id="showPassword"
+          name="showPassword"
+          [(ngModel)]="showPassword"
+        />
+        <label for="showPassword">Show password</label>
+      </div>
+
+      <!-- API Login Error -->
+      @if (loginError) {
+        <div class="login-error" role="alert">
+          {{ loginError }}
+        </div>
+      }
+
+      <!-- Login Button -->
+      <button
+        type="submit"
+        class="login-btn"
+        [disabled]="isLoading"
+      >
+        {{ isLoading ? 'Signing In...' : 'Sign In' }}
+      </button>
+
+    </form>
+
+  </div>
+</div>
