@@ -1,0 +1,266 @@
+/* ==============================
+   Main Background
+================================= */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #eef3f9, #e2eaf5);
+  padding: 30px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* ==============================
+   Login Card
+================================= */
+.login-card {
+  background: #ffffff;
+  padding: 55px 60px;
+  width: 100%;
+  max-width: 560px;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(15, 23, 42, 0.12);
+  box-sizing: border-box;
+}
+
+/* ==============================
+   Login Header
+================================= */
+.login-header {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+/* P&L Logo */
+.logo {
+  background: #1e3a8a;
+  color: #ffffff;
+  width: 80px;
+  height: 80px;
+  border-radius: 18px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin: 0 auto 25px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Welcome Title */
+.login-header h2 {
+  color: #0f172a;
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+/* Subtitle */
+.login-header p {
+  color: #64748b;
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ==============================
+   Form Fields
+================================= */
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Input Fields */
+.form-group input {
+  width: 100%;
+  height: 54px;
+  padding: 14px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  color: #0f172a;
+  transition: border-color 0.2s ease;
+}
+
+/* Placeholder */
+.form-group input::placeholder {
+  color: #94a3b8;
+  font-size: 15px;
+}
+
+/* Input Focus */
+.form-group input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ==============================
+   Validation Error Styles
+================================= */
+
+/* Red Validation Message */
+.login-card .form-group .error-message {
+  display: block;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 7px;
+  line-height: 1.4;
+}
+
+/* Invalid Input Red Border */
+.login-card .form-group input.input-error {
+  border: 1px solid #dc2626;
+  background-color: #fffafa;
+}
+
+/* Invalid Input Focus */
+.login-card .form-group input.input-error:focus {
+  outline: none;
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+/* ==============================
+   API Login Error Message
+================================= */
+.login-error {
+  display: block;
+  color: #dc2626;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* ==============================
+   Show Password
+================================= */
+.show-password {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  font-size: 15px;
+  color: #475569;
+}
+
+.show-password input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #1e40af;
+}
+
+.show-password label {
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* ==============================
+   Sign In Button
+================================= */
+.login-btn {
+  width: 100%;
+  height: 55px;
+  background: #1e40af;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+/* Button Hover */
+.login-btn:hover:not(:disabled) {
+  background: #1e3a8a;
+}
+
+/* Button Focus */
+.login-btn:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+}
+
+/* Disabled Button */
+.login-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   Responsive Design
+================================= */
+@media (max-width: 600px) {
+
+  .login-container {
+    padding: 20px;
+  }
+
+  .login-card {
+    padding: 35px 25px;
+    border-radius: 14px;
+  }
+
+  .logo {
+    width: 70px;
+    height: 70px;
+    font-size: 25px;
+  }
+
+  .login-header {
+    margin-bottom: 30px;
+  }
+
+  .login-header h2 {
+    font-size: 26px;
+  }
+
+  .login-header p {
+    font-size: 15px;
+  }
+
+  .form-group label {
+    font-size: 16px;
+  }
+
+  .form-group input {
+    height: 50px;
+    font-size: 15px;
+  }
+
+  .login-btn {
+    height: 52px;
+    font-size: 17px;
+  }
+
+  .login-card .form-group .error-message {
+    font-size: 13px;
+  }
+
+  .login-error {
+    font-size: 13px;
+  }
+}
